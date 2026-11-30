@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <h1>Meu Estoque</h1>
+        <p>Entre para acessar seus documentos.</p>
+
+        <form id="login-form">
+            <input type="email" id="email" placeholder="E-mail" required>
+            <input type="password" id="senha" placeholder="Senha" required>
+            <button type="submit" id="btn-entrar">Entrar</button>
+        </form>
+
+        <button id="btn-cadastrar" class="secondary-button">Criar conta</button>
+        <p id="login-status"></p>
+    </div>
+</div>
+
+<div id="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">▦</span>
+            <h2>Meu Estoque</h2>
+        </div>
+
+        <nav>
+            <button class="nav-item active" onclick="navigate('inicio')">⌂ Início</button>
+         <button class="nav-item" onclick="navigate('estoque')">▤ Estoque</button>
+            <button class="nav-item" onclick="navigate('relatorios')">▧ Relatórios</button>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">U</div>
+            <strong>Usuário</strong>
+            <button id="btn-sair">Sair</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="inicio" class="page active">
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">PAINEL PRINCIPAL</span>
+                    <h1>Bem-vindo!</h1>
+                    <p>Gerencie suas marcas e relatórios.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <span>Documentos armazenados</span>
+                    <strong id="resumo-relatorios">0</strong>
+                    <p>Relatórios salvos</p>
+                </div>
+            </div>
+        </section>
+
+       
+<section id="estoque" class="page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">BUSCA INTELIGENTE</span>
+            <h1>Pesquisar relatórios</h1>
+            <p>Encontre rapidamente seus documentos armazenados.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>O que você procura?</h2>
+        <p>Digite o nome ou parte do nome do relatório.</p>
+
+        <input
+            type="search"
+            id="pesquisa-estoque"
+            placeholder="⌕  Pesquisar relatório..."
+        >
+
+        <p id="estoque-status">Digite para pesquisar seus relatórios.</p>
+
+        <div id="lista-produtos" class="results-grid"></div>
+    </div>
+</section>
+
+
+       <section id="relatorios" class="page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCUMENTOS</span>
+            <h1>Relatórios</h1>
+            <p>Armazene e encontre seus documentos.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>Novo relatório</h2>
+        <p>Informe o nome, a data e selecione a pasta com as fotos.</p>
+
+        <label for="nome-novo-relatorio">Nome</label>
+        <input
+            type="text"
+            id="nome-novo-relatorio"
+            placeholder="Nome do relatório"
+        >
+
+        <label for="data-novo-relatorio">Data</label>
+        <input
+            type="date"
+            id="data-novo-relatorio"
+        >
+
+        <label for="arquivo-relatorio">Fotos do relatório</label>
+        <input
+            type="file"
+            id="arquivo-relatorio"
+            accept="image/*"
+            webkitdirectory
+            multiple
+            hidden
+        >
+
+        <button type="button" id="selecionar-relatorio">
+            Selecionar pasta de fotos
+        </button>
+
+        <p id="nome-relatorio">Nenhuma pasta selecionada.</p>
+
+        <button type="button" id="salvar-relatorio">
+            Salvar relatório
+        </button>
+
+        <p id="comparacao-status"></p>
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Meus relatórios</h2>
+                <p>Pesquise pelo nome ou pela data.</p>
+            </div>
+            <span id="total-relatorios">0 arquivos</span>
+        </div>
+
+        <input
+            type="search"
+            id="pesquisa-relatorio"
+            placeholder="Pesquisar relatório..."
+        >
+
+        <input
+            type="date"
+            id="filtro-data-relatorio"
+        >
+
+        <div id="lista-relatorios"></div>
+    </div>
+</section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
