@@ -1074,71 +1074,400 @@ input:focus {
    MODO CELULAR - VISUAL IGUAL AO PC
 ===================================== */
 
-@media (max-width: 750px) {
+/* =========================================
+   MEU ESTOQUE — MODO EXCLUSIVO CELULAR
+   Desktop preservado
+========================================= */
+
+@media screen and (max-width: 750px) {
 
     html,
     body {
-        min-width: 900px;
-        overflow-x: auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: hidden;
     }
 
-    #app {
+    body {
+        background: #f2f7f3;
+        font-size: 15px;
+    }
+
+    #app,
+    #app.app-container {
         display: flex;
-        flex-direction: row !important;
-        min-width: 900px;
+        flex-direction: column !important;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
         min-height: 100vh;
-    }
-
-    .sidebar {
-        width: 270px !important;
-        min-width: 270px;
-        min-height: 100vh !important;
-        height: auto;
-        padding: 30px 19px !important;
-        flex-direction: column !important;
-    }
-
-    .brand {
-        margin-bottom: 55px !important;
-    }
-
-    .sidebar nav {
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-    }
-
-    .nav-item {
-        width: 100% !important;
-        flex: none !important;
-        justify-content: flex-start !important;
-        padding: 14px 15px !important;
-        font-size: 14px !important;
-    }
-
-    .nav-indicator {
-        display: block !important;
-    }
-
-    .menu-label,
-    .sidebar-bottom {
-        display: block !important;
-    }
-
-    .main-content {
-        flex: 1;
-        min-width: 630px;
-        padding: 30px !important;
+        min-height: 100dvh;
+        padding: 0 0 90px;
         overflow: visible;
     }
 
-    .dashboard-grid {
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    /* CABEÇALHO SUPERIOR */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+        min-width: 0;
+        height: 66px;
+        min-height: 66px;
+        padding: 0 16px;
+
+        background: linear-gradient(110deg, #092b19, #145b32);
+        border: none;
+        border-radius: 0;
+        box-shadow: 0 4px 18px #092b1925;
+        overflow: visible;
+    }
+
+    .sidebar::after {
+        display: none;
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .sidebar-brand .brand-symbol {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #4ade80;
+        color: #07351a;
+        font-weight: 900;
+    }
+
+    .sidebar-brand strong {
+        color: white;
+        font-size: 15px;
+    }
+
+    .sidebar-brand span {
+        display: block;
+        color: #b2d7bd;
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .sidebar-section-label,
+    .menu-label,
+    .sidebar-user {
+        display: none !important;
+    }
+
+    /* BOTÃO SAIR */
+
+    .sidebar-bottom {
+        position: fixed;
+        top: 14px;
+        right: 13px;
+        z-index: 1002;
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .logout-button {
+        min-height: 36px;
+        padding: 8px 11px;
+        border-radius: 9px;
+        background: #ffffff18;
+        color: white;
+        font-size: 11px;
+    }
+
+    /* MENU INFERIOR */
+
+    .navigation {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1001;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+        gap: 5px;
+
+        width: 100%;
+        height: 75px;
+        padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+
+        background: white;
+        border-top: 1px solid #e4eee6;
+        box-shadow: 0 -5px 22px #173b2512;
+    }
+
+    .nav-item {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        min-height: 58px;
+        padding: 6px 3px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: #829287;
+
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+        box-shadow: none;
+    }
+
+    .nav-item:hover {
+        transform: none;
+        box-shadow: none;
+        background: #f0f8f2;
+    }
+
+    .nav-item.active {
+        background: #e5f8eb;
+        color: #12813e;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .nav-icon {
+        width: auto;
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 86px 15px 25px;
+        overflow: visible;
+    }
+
+    .main-content::before,
+    .main-content::after {
+        display: none;
+    }
+
+    .page {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .page-header {
+        margin-bottom: 21px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+        line-height: 1.2;
+        color: #173b25;
+    }
+
+    .page-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* CARTÕES */
+
+    .welcome-card,
+    .content-card,
+    .dashboard-card,
+    .quick-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        border-radius: 16px;
+        margin-bottom: 15px;
+    }
+
+    .welcome-card {
+        padding: 22px 19px;
+        overflow: hidden;
     }
 
     .content-card {
-        padding: 25px !important;
+        padding: 19px 16px;
+        box-shadow: 0 4px 18px #183b2510;
+    }
+
+    .content-card h2 {
+        font-size: 17px;
+    }
+
+    .content-card p {
+        font-size: 13px;
+    }
+
+    .dashboard-grid,
+    .quick-grid,
+    .results-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* CAMPOS E BOTÕES */
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 13px;
+        font-size: 16px;
+        border-radius: 11px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+
+    .search-box {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* LISTAS E RELATÓRIOS */
+
+    .product-list,
+    #lista-produtos,
+    #lista-relatorios,
+    .saved-reports-list,
+    .comparison-file {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .produto-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    #lista-relatorios .produto-card button {
+        width: 100%;
+    }
+
+    /* TABELA */
+
+    .tabela-conferencia-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabela-conferencia {
+        min-width: 700px;
+    }
+
+    .conferencia-resumo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .summary-box {
+        min-width: 0;
+        padding: 13px 10px;
+    }
+
+    /* LOGIN */
+
+    #login-screen {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 410px;
+        padding: 30px 22px;
+    }
+
+    /* EVITAR ESTOURO */
+
+    img,
+    video,
+    canvas {
+        max-width: 100%;
+    }
+
+    * {
+        -webkit-tap-highlight-color: transparent;
     }
 }
+
+@media screen and (max-width: 380px) {
+    .main-content {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .content-card {
+        padding: 15px 13px;
+    }
+
+    .nav-item {
+        font-size: 10px;
+    }
+}
+
 
 /* =========================================
    MEU ESTOQUE — INTERFACE MOBILE
